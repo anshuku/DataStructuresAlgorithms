@@ -51,10 +51,15 @@ public class BinarySearchIterative {
 		System.out.printf("Insert Position: index for key %d is %d", key, indexInsertPosition);
 		System.out.println();
 
+		int indexInsertPositionAlt = binarySearchInsertPositionAlt(arr, arr.length, key);
+		System.out.printf("Insert Position Alt: index for key %d is %d", key, indexInsertPositionAlt);
+		System.out.println();
+
 		// Arrays.binarySearch() gives the index of the search key if the element exists
 		// otherwise it returns -(index) which starts from -1
 		// use if (index > 0) logic
-		int indexArrays = Arrays.binarySearch(arr, 62);
+		key = 62;
+		int indexArrays = Arrays.binarySearch(arr, key);
 		System.out.printf("Arrays: index for key %d is %d", key, indexArrays);
 	}
 
@@ -68,10 +73,10 @@ public class BinarySearchIterative {
 			int mid = low + (high - low) / 2;
 			if (key == arr[mid]) {
 				return mid;
-			} else if (key < arr[mid]) {
-				high = mid - 1;
-			} else {
+			} else if (arr[mid] < key) {
 				low = mid + 1;
+			} else {
+				high = mid - 1;
 			}
 		}
 		return index;
@@ -79,7 +84,7 @@ public class BinarySearchIterative {
 
 	// Finding the upper bound - rightmost position
 	// Here if arr[mid] < target then insert position is on mid's right
-	// so we discard the left half of mid and also mid by start = mid + 1
+	// so we discard the left half of mid by updating start = mid + 1
 	// Also, if arr[mid] == target still the insert position is on mid's right
 	// so we discard the left half of mid by start = mid + 1
 	// Here, left is the insert position and left - 1 is the largest element which
@@ -107,7 +112,7 @@ public class BinarySearchIterative {
 		// take end as n as max insert position can be n.
 		// then if arr[mid] > key, still the insert position can be mid
 		// so we keep end = mid to discard right half while keeping mid
-		// fails for end = n - 1 where key to placed is at end
+		// fails for end = n - 1 where key to place is at end
 		// so use end = n and return left
 //		int end = arr.length;
 //		while (start < end) {
@@ -129,7 +134,7 @@ public class BinarySearchIterative {
 	// start increased at end due to < logic where start becomes mid + 1.
 	// Finding the lower bound - leftmost position
 	// Here, left is the insert position and left - 1 is the largest element which
-	// is not smaller than the key.
+	// is just smaller than the key.
 	// check for nums[left/left + 1] == target for confirmation
 	private static int binarySearchLower(int[] arr, int length, int key) {
 		int start = 0;
@@ -142,14 +147,14 @@ public class BinarySearchIterative {
 				end = mid - 1;
 			}
 		}
-		// return start + 1
+
 //		int end = arr.length;
 //		while (start < end) {
 //			int mid = start + (end - start) / 2;
-//			if (arr[mid] >= key) {
-//				end = mid - 1;
-//			} else {
+//			if (arr[mid] < key) {
 //				start = mid;
+//			} else {
+//				end = mid - 1;
 //			}
 //		}
 //		return start + 1;
@@ -158,10 +163,10 @@ public class BinarySearchIterative {
 //		int end = arr.length;
 //		while (start < end) {
 //			int mid = start + (end - start) / 2;
-//			if (arr[mid] >= key) {
-//				end = mid;
-//			} else {
+//			if (arr[mid] < key) {
 //				start = mid + 1;
+//			} else {
+//				end = mid;
 //			}
 //		}
 		return start;
@@ -183,6 +188,24 @@ public class BinarySearchIterative {
 			if (arr[mid] == key) {
 				return mid;
 			} else if (arr[mid] < key) {
+				start = mid + 1;
+			} else {
+				end = mid - 1;
+			}
+		}
+		return start;
+	}
+
+	private static int binarySearchInsertPositionAlt(int[] arr, int length, int key) {
+		int n = arr.length;
+
+		int start = 0;
+		int end = n - 1;
+
+		while (start <= end) {
+			int mid = start + (end - start) / 2;
+
+			if (arr[mid] < key) {
 				start = mid + 1;
 			} else {
 				end = mid - 1;
